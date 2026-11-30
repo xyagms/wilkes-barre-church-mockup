@@ -17,10 +17,3 @@ document.querySelector('#calendar').addEventListener('click',()=>{
  const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));const a=document.createElement('a');a.href=url;a.download='first-assembly-sunday.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-// Keep the next-gathering label tied to the church's time zone, not the visitor's.
-const churchNow=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
-const daysToSunday=(7-churchNow.getDay())%7;
-const sunday=new Date(churchNow);sunday.setDate(sunday.getDate()+ (daysToSunday===0 && (churchNow.getHours()>10 || (churchNow.getHours()===10 && churchNow.getMinutes()>=30))?7:daysToSunday));
-document.querySelector('.sunday-date').textContent=sunday.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase();
-const quickVisit=document.querySelector('.mobile-visit');
-if ('IntersectionObserver' in window){new IntersectionObserver(entries=>{quickVisit.hidden=entries[0].isIntersecting;},{threshold:0}).observe(document.querySelector('.hero'));}
