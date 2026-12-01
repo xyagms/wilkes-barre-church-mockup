@@ -17,3 +17,17 @@ document.querySelector('#calendar').addEventListener('click',()=>{
  const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));const a=document.createElement('a');a.href=url;a.download='first-assembly-sunday.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
+
+// Load third-party video only on an explicit visitor request; keep a direct-link fallback.
+const servicePreview=document.querySelector('#service-preview');
+servicePreview.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const wrap=document.createElement('div');wrap.className='service-player';
+ const frame=document.createElement('iframe');
+ frame.src='https://www.youtube-nocookie.com/embed/EFYd3pND7sc?autoplay=1&rel=0';
+ frame.title='Recorded service from First Assembly of God, Wilkes-Barre';
+ frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+ frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+ wrap.append(frame);servicePreview.replaceWith(wrap);frame.focus();
+});
